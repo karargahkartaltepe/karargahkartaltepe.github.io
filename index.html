@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="tr">
-<head>
+<html lang="tr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Karargah Kartaltepe — Ulaşım ve Konum Rehberi</title>
@@ -198,7 +197,7 @@ input,textarea{border-radius:14px;box-shadow:inset 0 2px 6px #1d3b2c1c}
 <h2 id="otobus"></h2>
 <div class="seg" id="seg"><button class="on">Tümü</button><button>Gidiş</button><button>Dönüş</button></div>
 <div id="lines"></div>
-<section id="admin" class="card" hidden>
+<section id="admin" class="card" hidden="">
 <h2>Yönetici paneli</h2>
 <p>Yayınlamak için GitHub’a kaydedin veya dosyayı indirip yükleyin. Anahtarınızı kimseyle paylaşmayın. Sayfayı kapatırsanız indirilmeyen değişiklikler kaybolur.</p>
 <label>GitHub anahtarı (token)<input id="token" type="password" autocomplete="off" placeholder="github_pat_..."></label>
@@ -213,10 +212,10 @@ input,textarea{border-radius:14px;box-shadow:inset 0 2px 6px #1d3b2c1c}
 <p>Son güncelleme: <span id="upd"></span>. <span id="inote"></span></p>
 <p><strong id="credit"></strong></p>
 <button id="adm">Yönetici paneli</button>
-<div id="login" hidden><p><input id="pass" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Yönetici şifresi" aria-label="Yönetici şifresi"></p><button class="main" id="enter">Giriş yap</button></div>
+<div id="login" hidden=""><p><input id="pass" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Yönetici şifresi" aria-label="Yönetici şifresi"></p><button class="main" id="enter">Giriş yap</button></div>
 </footer>
 <nav><a class="btn" href="#konum">Konumlar</a><a class="btn" href="#otobus">Otobüs</a><button class="main" id="copy2">Kopyala</button></nav>
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" hidden=""></div>
 <script>
 var SRC='<!doctype html>\n'+document.documentElement.outerHTML;
 var $=function(i){return document.getElementById(i)},dir='Tümü',reg='Tümü',timer;
@@ -298,6 +297,4 @@ $('seg').onclick=function(e){if(e.target.tagName!=='BUTTON')return;dir=e.target.
 document.addEventListener('click',function(e){var t=e.target;if(t.hasAttribute('data-go')){reg=t.getAttribute('data-go');dir='Tümü';[].forEach.call($('seg').children,function(b,i){b.className=i?'':'on'});$('q').value='';render();$('otobus').scrollIntoView()}if(t.hasAttribute('data-reg')){reg=t.getAttribute('data-reg');render()}if(t.hasAttribute('data-copy'))copy(t.getAttribute('data-copy'));if(t.hasAttribute('data-none'))toast('Bu konum henüz girilmedi')});
 try{var d=JSON.parse(localStorage.getItem(DKEY));if(d){Object.assign(DATA,d);toast('Kayıtlı taslağınız yüklendi')}}catch(e){}
 render();
-</script>
-</body>
-</html>
+</script></body></html>
