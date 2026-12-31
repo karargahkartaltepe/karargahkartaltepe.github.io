@@ -180,6 +180,7 @@ input,textarea{border-radius:14px;box-shadow:inset 0 2px 6px #1d3b2c1c}
 .photo{border-radius:12px}.acts{grid-template-columns:repeat(3,1fr);gap:6px}.acts .btn,.acts button{padding:6px;font-size:.82rem;line-height:1.25}.acts .main{grid-column:1/-1;font-size:.95rem}
 #regions{display:flex;gap:8px;overflow-x:auto;padding:8px 2px}#regions button{flex:none;border-radius:99px}
 #lines .card{border-left:6px solid var(--coral)}
+#admin .bar{position:sticky;top:0;z-index:3;background:#fff;padding:8px 0}
 </style>
 </head>
 <body>
@@ -199,9 +200,12 @@ input,textarea{border-radius:14px;box-shadow:inset 0 2px 6px #1d3b2c1c}
 <div id="lines"></div>
 <section id="admin" class="card" hidden>
 <h2>Yönetici paneli</h2>
-<p>Değişiklikler yalnızca bu cihazda görünür. Yayınlamak için dosyayı indirip GitHub’a yükleyin. Sayfayı kapatırsanız indirilmeyen değişiklikler kaybolur.</p>
+<p>Yayınlamak için GitHub’a kaydedin veya dosyayı indirip yükleyin. Anahtarınızı kimseyle paylaşmayın. Sayfayı kapatırsanız indirilmeyen değişiklikler kaybolur.</p>
+<label>GitHub anahtarı (token)<input id="token" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+<div class="acts bar"><button class="main" id="keep">Kaydet (bu telefona)</button><button class="main" id="push">GitHub’a kaydet (yayınla)</button><button id="apply">Önizle</button><button class="main" id="save">Güncel index.html indir</button></div>
+<button id="drop">Kayıtlı taslağı sil</button>
 <div id="form"></div>
-<div class="acts"><button id="apply">Önizle</button><button class="main" id="save">Güncel index.html indir</button></div>
+
 </section>
 </main>
 <footer class="mut">
@@ -238,17 +242,19 @@ function render(){
  $('lines').innerHTML=DATA.lines.filter(function(l){return (reg==='Tümü'||l.region===reg)&&(dir==='Tümü'||l.direction===dir)&&has([l.code,l.route].concat(l.stops))}).map(function(l){return '<article class="card">'+pic(l.image,l.route)+'<span class="badge">'+esc(l.code)+'</span><span class="badge">'+esc(l.direction)+'</span><h3>'+esc(l.route)+'</h3><ol>'+l.stops.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><p class="mut">'+esc(l.walk)+'</p><div class="acts">'+maps(l.map)+'</div></article>'}).join('')||'<p>Eşleşen hat veya durak yok. Aramayı ya da yön filtresini değiştirin.</p>'}
 /* Yönetici paneli */
 var TR={adminKey:'Panel şifresi',address:'Açık adres',phone:'İş yeri telefonu',credit:'İmza yazısı',region:'Bölge',heroImage:'Üst kapak resmi',image:'Resim',text:'Sayfa yazıları',note:'Üst not',placesTitle:'Konumlar başlığı',linesTitle:'Otobüs başlığı',warning:'Alt uyarı',imageNote:'Görsel notu',title:'Başlık',officialName:'Resmi adı',commonName:'Bilinen adı',updated:'Güncelleme tarihi',places:'Konumlar',lines:'Hatlar',name:'Ad',alt:'Alternatif ad',desc:'Açıklama',location:'Koordinat / adres',art:'Çizim (gate, park, health, bus)',code:'Hat kodu',direction:'Yön (Gidiş / Dönüş)',route:'Güzergah',stops:'Duraklar',walk:'Yürüme notu',map:'Harita konumu'};
+var DKEY='kk-taslak';
+function keep(show){try{localStorage.setItem(DKEY,JSON.stringify(DATA));if(show)toast('Bu telefona kaydedildi')}catch(e){toast('Telefona kaydedilemedi (resimler büyük olabilir). GitHub’a kaydedin.')}}
 function el(t,txt){var e=document.createElement(t);if(txt)e.textContent=txt;return e}
 function field(obj,k,box){
  var v=obj[k],label=TR[k]||(+k+1)+'. kayıt';
  if(/image/i.test(k)){upload(obj,k,label,box);return}
- if(typeof v!=='object'){var l=el('label',label),i=el('input');i.value=v;i.oninput=function(){obj[k]=i.value};l.appendChild(i);box.appendChild(l);return}
+ if(typeof v!=='object'){var l=el('label',label),i=el('input');i.value=v;i.oninput=function(){obj[k]=i.value;keep()};l.appendChild(i);box.appendChild(l);return}
  var f=el('fieldset');f.appendChild(el('legend',label));box.appendChild(f);
  Object.keys(v).forEach(function(n){field(v,n,f);
-  if(Array.isArray(v)){var x=el('button','Bu kaydı sil');x.onclick=function(){if(v.length<2){toast('Son kayıt silinemez, düzenleyin');return}if(x.textContent!=='Silmek için tekrar basın'){x.textContent='Silmek için tekrar basın';return}v.splice(+n,1);form();render()};f.appendChild(x)}});
+  if(Array.isArray(v)){var x=el('button','Bu kaydı sil');x.onclick=function(){if(v.length<2){toast('Son kayıt silinemez, düzenleyin');return}if(x.textContent!=='Silmek için tekrar basın'){x.textContent='Silmek için tekrar basın';return}v.splice(+n,1);keep();form();render()};f.appendChild(x)}});
  if(Array.isArray(v)){
   var add=el('button','Yeni ekle');
-  add.onclick=function(){var c=JSON.parse(JSON.stringify(v[v.length-1]||''));if(c.image)c.image='';v.push(c);form()};
+  add.onclick=function(){var c=JSON.parse(JSON.stringify(v[v.length-1]||''));if(c.image)c.image='';v.push(c);keep();form()};
   f.appendChild(add)}}
 function upload(obj,k,label,box){
  var l=el('label',label),i=el('input'),prev=el('img'),del=el('button','Resmi kaldır');
@@ -257,21 +263,36 @@ function upload(obj,k,label,box){
  i.onchange=function(){var file=i.files[0];if(!file)return;var img=new Image(),url=URL.createObjectURL(file);
   img.onload=function(){var r=Math.min(1,1200/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*r;c.height=img.height*r;
    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
-   obj[k]=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url);show();render();toast('Resim eklendi')};
+   obj[k]=c.toDataURL('image/jpeg',.8);keep();URL.revokeObjectURL(url);show();render();toast('Resim eklendi')};
   img.onerror=function(){toast('Bu resim açılamadı. JPG veya PNG seçin')};img.src=url};
- del.onclick=function(){obj[k]='';i.value='';show();render()};
+ del.onclick=function(){obj[k]='';keep();i.value='';show();render()};
  l.appendChild(i);box.appendChild(l);box.appendChild(prev);box.appendChild(del);show()}
 function form(){$('form').innerHTML='';Object.keys(DATA).forEach(function(k){field(DATA,k,$('form'))})}
+$('keep').onclick=function(){keep(true);render()};
+$('drop').onclick=function(){if(this.textContent!=='Silmek için tekrar basın'){this.textContent='Silmek için tekrar basın';return}try{localStorage.removeItem(DKEY)}catch(e){}location.reload()};
 $('adm').onclick=function(){if($('admin').hidden&&prompt('Yönetici şifresi')!==DATA.adminKey){toast('Şifre yanlış');return}$('admin').hidden=!$('admin').hidden;if(!$('admin').hidden){form();$('admin').scrollIntoView()}};
 $('apply').onclick=function(){render();toast('Önizleme güncellendi')};
-$('save').onclick=function(){
+function build(){
  var j=JSON.stringify(DATA,null,1).replace(/</g,'\\u003c');
  var out=SRC.replace(/\/\*DATA_START\*\/[\s\S]*?\/\*DATA_END\*\//,function(){return '/*DATA_START*/'+j+'/*DATA_END*/'});
- var a=el('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();render();toast('index.html indirildi')};
+ return out}
+$('save').onclick=function(){
+ var a=el('a');a.href=URL.createObjectURL(new Blob([build()],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();render();toast('index.html indirildi')};
+$('push').onclick=function(){
+ var btn=this,key=$('token').value.trim();if(!key){toast('Önce GitHub anahtarını yapıştırın');return}
+ var url='https://api.github.com/repos/karargahkartaltepe/karargahkartaltepe.github.io/contents/index.html';
+ var head={Authorization:'Bearer '+key,Accept:'application/vnd.github+json'};
+ function check(r){if(!r.ok)throw r.status;return r.json()}
+ btn.disabled=true;toast('Kaydediliyor...');
+ var body=new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(f.result.split(',')[1])};f.onerror=no;f.readAsDataURL(new Blob([build()]))});
+ Promise.all([body,fetch(url,{headers:head,cache:'no-store'}).then(check)]).then(function(r){
+  return fetch(url,{method:'PUT',headers:head,body:JSON.stringify({message:'Panelden güncelleme',content:r[0],sha:r[1].sha})}).then(check)
+ }).then(function(){try{localStorage.removeItem(DKEY)}catch(e){}render();toast('Kaydedildi. 2-3 dakika sonra yayında.')},function(e){toast('Kaydedilemedi'+(typeof e==='number'?' (hata '+e+')':'. İnterneti kontrol edin'))}).then(function(){btn.disabled=false})};
 $('copyAll').onclick=$('copy2').onclick=function(){copy([DATA.title,DATA.officialName,DATA.commonName].concat(DATA.places.map(function(p){return [p.name,p.address,p.phone,p.location].filter(function(v){return !empty(v)}).join(' | ')})).join('\n'))};
 $('q').oninput=render;
 $('seg').onclick=function(e){if(e.target.tagName!=='BUTTON')return;dir=e.target.textContent;[].forEach.call(this.children,function(b){b.className=b===e.target?'on':''});render()};
 document.addEventListener('click',function(e){var t=e.target;if(t.hasAttribute('data-go')){reg=t.getAttribute('data-go');dir='Tümü';[].forEach.call($('seg').children,function(b,i){b.className=i?'':'on'});$('q').value='';render();$('otobus').scrollIntoView()}if(t.hasAttribute('data-reg')){reg=t.getAttribute('data-reg');render()}if(t.hasAttribute('data-copy'))copy(t.getAttribute('data-copy'));if(t.hasAttribute('data-none'))toast('Bu konum henüz girilmedi')});
+try{var d=JSON.parse(localStorage.getItem(DKEY));if(d){Object.assign(DATA,d);toast('Kayıtlı taslağınız yüklendi')}}catch(e){}
 render();
 </script>
 </body>
