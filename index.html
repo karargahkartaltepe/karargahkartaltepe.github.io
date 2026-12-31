@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karargah Kartaltepe — Ulaşım ve Konum Rehberi</title>
+<script>
+/* ===== BİLGİLERİ BURADAN GÜNCELLEYİN. [ ] içindekiler yer tutucudur. ===== */
+var DATA = /*DATA_START*/{
+ "title": "Karargah Kartaltepe",
+ "officialName": "[YER TUTUCU: Resmi adı]",
+ "commonName": "[YER TUTUCU: Halk arasında bilinen adı]",
+ "updated": "31.12.2026",
+ "heroImage": "",
+ "text": {
+  "note": "Yalnızca dış konum ve toplu taşıma bilgilendirmesi",
+  "placesTitle": "Konumlar",
+  "linesTitle": "Otobüs hatları ve duraklar",
+  "warning": "Resmi kurum sayfası değildir; rota ve sefer saatleri için güncel belediye/harita verilerini kontrol edin.",
+  "imageNote": "Görseller temsilidir.",
+  "credit": "Fatih YÜCE tarafından yapılmıştır. © 2026 Tüm hakları saklıdır."
+ },
+ "places": [
+  {
+   "region": "Kartaltepe",
+   "name": "Kartaltepe Nizamiye",
+   "alt": "",
+   "desc": "En yakın kamuya açık durak ve ulaşım bilgisi.",
+   "location": "[YER TUTUCU: en yakın durak veya dış adres]",
+   "image": "",
+   "address": "[YER TUTUCU: açık adres]",
+   "phone": "[YER TUTUCU: iş yeri telefonu]"
+  },
+  {
+   "region": "Topkule",
+   "name": "Topkule Nizamiye",
+   "alt": "",
+   "desc": "En yakın kamuya açık durak ve ulaşım bilgisi.",
+   "location": "[YER TUTUCU: en yakın durak veya dış adres]",
+   "image": "",
+   "address": "[YER TUTUCU: açık adres]",
+   "phone": "[YER TUTUCU: iş yeri telefonu]"
+  },
+  {
+   "region": "Hasdal",
+   "name": "Hasdal Nizamiye",
+   "alt": "",
+   "desc": "En yakın kamuya açık durak ve ulaşım bilgisi.",
+   "location": "[YER TUTUCU: en yakın durak veya dış adres]",
+   "image": "",
+   "address": "[YER TUTUCU: açık adres]",
+   "phone": "[YER TUTUCU: iş yeri telefonu]"
+  },
+  {
+   "region": "Başakşehir",
+   "name": "Başakşehir Askeri Gazino",
+   "alt": "",
+   "desc": "En yakın kamuya açık durak ve ulaşım bilgisi.",
+   "location": "[YER TUTUCU: en yakın durak veya dış adres]",
+   "image": "",
+   "address": "[YER TUTUCU: açık adres]",
+   "phone": "[YER TUTUCU: iş yeri telefonu]"
+  },
+  {
+   "region": "Levent",
+   "name": "Levent Lojmanları",
+   "alt": "",
+   "desc": "En yakın kamuya açık durak ve ulaşım bilgisi.",
+   "location": "[YER TUTUCU: en yakın durak veya dış adres]",
+   "image": "",
+   "address": "",
+   "phone": ""
+  }
+ ],
+ "lines": [
+  {
+   "image": "",
+   "region": "Kartaltepe",
+   "code": "[Otobüs kodu]",
+   "direction": "Gidiş",
+   "route": "Kartaltepe Nizamiye ulaşımı",
+   "stops": [
+    "[Biniş durağı]",
+    "[İniş durağı]"
+   ],
+   "walk": "[Yürüme mesafesi]",
+   "map": "[YER TUTUCU: durak konumu]"
+  },
+  {
+   "image": "",
+   "region": "Topkule",
+   "code": "[Otobüs kodu]",
+   "direction": "Gidiş",
+   "route": "Topkule Nizamiye ulaşımı",
+   "stops": [
+    "[Biniş durağı]",
+    "[İniş durağı]"
+   ],
+   "walk": "[Yürüme mesafesi]",
+   "map": "[YER TUTUCU: durak konumu]"
+  },
+  {
+   "image": "",
+   "region": "Hasdal",
+   "code": "[Otobüs kodu]",
+   "direction": "Gidiş",
+   "route": "Hasdal Nizamiye ulaşımı",
+   "stops": [
+    "[Biniş durağı]",
+    "[İniş durağı]"
+   ],
+   "walk": "[Yürüme mesafesi]",
+   "map": "[YER TUTUCU: durak konumu]"
+  },
+  {
+   "image": "",
+   "region": "Başakşehir",
+   "code": "[Otobüs kodu]",
+   "direction": "Gidiş",
+   "route": "Başakşehir Askeri Gazino ulaşımı",
+   "stops": [
+    "[Biniş durağı]",
+    "[İniş durağı]"
+   ],
+   "walk": "[Yürüme mesafesi]",
+   "map": "[YER TUTUCU: durak konumu]"
+  },
+  {
+   "image": "",
+   "region": "Levent",
+   "code": "[Otobüs kodu]",
+   "direction": "Gidiş",
+   "route": "Levent Lojmanları ulaşımı",
+   "stops": [
+    "[Biniş durağı]",
+    "[İniş durağı]"
+   ],
+   "walk": "[Yürüme mesafesi]",
+   "map": "[YER TUTUCU: durak konumu]"
+  }
+ ]
+}/*DATA_END*/;
+</script>
+<style>
+:root{color-scheme:light;--bg:#F7F9F7;--ink:#17201C;--mut:#56635D;--line:#DDE4E0;--green:#059669;--deep:#047857;--coral:#F97316}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main,header,footer{max-width:720px;margin:auto;padding:20px 16px}
+header{border-top:4px solid var(--green)}
+h1{font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.15;margin:0 0 8px;font-weight:650;letter-spacing:-.02em}
+h2{font-size:1.2rem;font-weight:650;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:1.05rem;font-weight:650;margin:0 0 4px}p{margin:4px 0 10px}
+.badge{display:inline-block;background:#FEF9C3;border:1px solid #FACC15;border-radius:4px;padding:1px 8px;margin:0 6px 6px 0;font-size:.82rem;overflow-wrap:anywhere}
+button,.btn{font:inherit;font-size:.92rem;font-weight:600;min-height:46px;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--deep);border-color:var(--deep);color:#fff}
+.on{background:var(--ink);border-color:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,textarea{width:100%;font:inherit;min-height:46px;padding:9px 12px;border:1px solid #BCC8C2;border-radius:6px;background:#fff;color:var(--ink)}
+.search{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
+.photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:12px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.mut{color:var(--mut)}.seg{display:flex;gap:6px;margin-bottom:12px}.seg button{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;background:#fff;border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:3}
+nav>*{flex:1;max-width:220px}
+#toast{position:fixed;left:16px;right:16px;bottom:100px;background:var(--ink);color:#fff;padding:12px;border-radius:6px;text-align:center;z-index:4}
+#admin label{display:block;font-weight:600;margin:10px 0}
+#admin fieldset{border:1px solid var(--line);border-radius:6px;margin:12px 0;min-width:0}
+[hidden]{display:none!important}
+
+/* Kabartmalı görünüm */
+header{background:linear-gradient(160deg,#047857,#065F46);color:#fff;border:0;border-radius:0 0 28px 28px;padding-top:28px;padding-bottom:24px;box-shadow:inset 0 -3px 8px #0004}
+header .mut{color:#E7F5EF}header .badge{color:var(--ink)}header .main{background:#fff;color:var(--deep);border:0;box-shadow:0 4px 10px #0003,inset 0 -3px 0 #0001}
+.card{border:1px solid #fff;border-radius:18px;box-shadow:0 8px 20px #1d3b2c17,0 1px 3px #1d3b2c1f,inset 0 -3px 0 #E8EFEB}
+button,.btn{border-radius:12px;box-shadow:inset 0 -3px 0 #0000000f,0 2px 5px #1d3b2c14}
+button:active,.btn:active{box-shadow:inset 0 2px 5px #0003}
+input,textarea{border-radius:14px;box-shadow:inset 0 2px 6px #1d3b2c1c}
+.photo{border-radius:12px}.acts{grid-template-columns:repeat(3,1fr);gap:6px}.acts .btn,.acts button{padding:6px;font-size:.82rem;line-height:1.25}.acts .main{grid-column:1/-1;font-size:.95rem}
+#regions{display:flex;gap:8px;overflow-x:auto;padding:8px 2px}#regions button{flex:none;border-radius:99px}
+#lines .card{border-left:6px solid var(--coral)}
+</style>
+</head>
+<body>
+<header>
+<h1 id="title"></h1>
+<div><span class="badge" id="off"></span><span class="badge" id="com"></span></div>
+<p class="mut" id="note"></p>
+<div id="hero"></div>
+<button class="main" id="copyAll" style="width:100%">Tüm Konum Bilgilerini Kopyala</button>
+</header>
+<main>
+<div class="search"><input id="q" type="search" placeholder="Konum, hat numarası veya durak ara" aria-label="Ara"></div>
+<div id="regions" aria-label="Bölge filtresi"></div>
+<h2 id="konum"></h2><div id="places"></div>
+<h2 id="otobus"></h2>
+<div class="seg" id="seg"><button class="on">Tümü</button><button>Gidiş</button><button>Dönüş</button></div>
+<div id="lines"></div>
+<section id="admin" class="card" hidden>
+<h2>Yönetici paneli</h2>
+<p>Değişiklikler yalnızca bu cihazda görünür. Yayınlamak için dosyayı indirip GitHub’a yükleyin. Sayfayı kapatırsanız indirilmeyen değişiklikler kaybolur.</p>
+<div id="form"></div>
+<div class="acts"><button id="apply">Önizle</button><button class="main" id="save">Güncel index.html indir</button></div>
+</section>
+</main>
+<footer class="mut">
+<p><strong id="warn"></strong></p>
+<p>Son güncelleme: <span id="upd"></span>. <span id="inote"></span></p>
+<p><strong id="credit"></strong></p>
+<button id="adm">Yönetici paneli</button>
+</footer>
+<nav><a class="btn" href="#konum">Konumlar</a><a class="btn" href="#otobus">Otobüs</a><button class="main" id="copy2">Kopyala</button></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+var SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+var $=function(i){return document.getElementById(i)},dir='Tümü',reg='Tümü',timer;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function empty(s){return !s||s.indexOf('[')>-1}
+function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(timer);timer=setTimeout(function(){t.hidden=true},2500)}
+function copy(s){
+ function old(){var a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();toast(ok?'Kopyalandı':'Kopyalanamadı, metni elle seçin')}
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){toast('Kopyalandı')},old);else old()}
+function pic(src,alt){return src?'<img class="photo" src="'+esc(src)+'" alt="'+esc(alt)+'">':''}
+function maps(q){
+ if(empty(q))return '<button data-none>Google Haritalar’da Aç</button><button data-none>Yandex Harita</button><button data-none>Apple Harita</button>';
+ var e=encodeURIComponent(q),a=function(u,t,c){return '<a class="btn '+(c||'')+'" target="_blank" rel="noopener" href="'+u+e+'">'+t+'</a>'};
+ return a('https://www.google.com/maps/search/?api=1&query=','Google Haritalar’da Aç','main')+a('https://yandex.com.tr/maps/?text=','Yandex Harita')+a('https://maps.apple.com/?q=','Apple Harita')}
+function render(){
+ ['title:title','off:officialName','com:commonName','upd:updated'].forEach(function(p){p=p.split(':');$(p[0]).textContent=DATA[p[1]]});
+ ['note:note','konum:placesTitle','otobus:linesTitle','warn:warning','inote:imageNote','credit:credit'].forEach(function(p){p=p.split(':');$(p[0]).textContent=DATA.text[p[1]]});
+ $('hero').innerHTML=pic(DATA.heroImage,DATA.title);document.title=DATA.title;
+ var regs=['Tümü'];DATA.places.concat(DATA.lines).forEach(function(x){if(x.region&&regs.indexOf(x.region)<0)regs.push(x.region)});if(regs.indexOf(reg)<0)reg='Tümü';
+ $('regions').innerHTML=regs.map(function(r){return '<button data-reg="'+esc(r)+'"'+(r===reg?' class="on" aria-pressed="true"':'')+'>'+esc(r)+'</button>'}).join('');
+ $('off').hidden=empty(DATA.officialName);$('com').hidden=empty(DATA.commonName);
+ var q=$('q').value.toLocaleLowerCase('tr'),has=function(a){return a.join(' ').toLocaleLowerCase('tr').indexOf(q)>-1};
+ $('places').innerHTML=DATA.places.filter(function(p){return (reg==='Tümü'||p.region===reg)&&has([p.address||'',p.phone||'',p.region,p.name,p.alt,p.desc,p.location])}).map(function(p){return '<article class="card">'+pic(p.image,p.name)+'<span class="badge">'+esc(p.region)+'</span><h3>'+esc(p.name)+'</h3>'+(p.alt?'<span class="badge">'+esc(p.alt)+'</span>':'')+'<p>'+esc(p.desc)+'</p>'+(p.address?'<p><strong>Adres:</strong> '+esc(p.address)+'</p>':'')+(p.phone?'<p><strong>Telefon:</strong> '+(empty(p.phone)?esc(p.phone):'<a href="tel:'+esc(p.phone.replace(/[^0-9+]/g,''))+'">'+esc(p.phone)+'</a>')+'</p>':'')+'<p class="mut">'+esc(p.location)+'</p><div class="acts">'+maps(empty(p.location)&&p.address?p.address:p.location)+'<button data-go="'+esc(p.region)+'">Otobüsleri gör</button><button data-copy="'+esc(p.location)+'">Konumu kopyala</button></div></article>'}).join('')||'<p>Eşleşen konum yok. Aramayı silin.</p>';
+ $('lines').innerHTML=DATA.lines.filter(function(l){return (reg==='Tümü'||l.region===reg)&&(dir==='Tümü'||l.direction===dir)&&has([l.code,l.route].concat(l.stops))}).map(function(l){return '<article class="card">'+pic(l.image,l.route)+'<span class="badge">'+esc(l.code)+'</span><span class="badge">'+esc(l.direction)+'</span><h3>'+esc(l.route)+'</h3><ol>'+l.stops.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><p class="mut">'+esc(l.walk)+'</p><div class="acts">'+maps(l.map)+'</div></article>'}).join('')||'<p>Eşleşen hat veya durak yok. Aramayı ya da yön filtresini değiştirin.</p>'}
+/* Yönetici paneli */
+var TR={address:'Açık adres',phone:'İş yeri telefonu',credit:'İmza yazısı',region:'Bölge',heroImage:'Üst kapak resmi',image:'Resim',text:'Sayfa yazıları',note:'Üst not',placesTitle:'Konumlar başlığı',linesTitle:'Otobüs başlığı',warning:'Alt uyarı',imageNote:'Görsel notu',title:'Başlık',officialName:'Resmi adı',commonName:'Bilinen adı',updated:'Güncelleme tarihi',places:'Konumlar',lines:'Hatlar',name:'Ad',alt:'Alternatif ad',desc:'Açıklama',location:'Koordinat / adres',art:'Çizim (gate, park, health, bus)',code:'Hat kodu',direction:'Yön (Gidiş / Dönüş)',route:'Güzergah',stops:'Duraklar',walk:'Yürüme notu',map:'Harita konumu'};
+function el(t,txt){var e=document.createElement(t);if(txt)e.textContent=txt;return e}
+function field(obj,k,box){
+ var v=obj[k],label=TR[k]||(+k+1)+'. kayıt';
+ if(/image/i.test(k)){upload(obj,k,label,box);return}
+ if(typeof v!=='object'){var l=el('label',label),i=el('input');i.value=v;i.oninput=function(){obj[k]=i.value};l.appendChild(i);box.appendChild(l);return}
+ var f=el('fieldset');f.appendChild(el('legend',label));box.appendChild(f);
+ Object.keys(v).forEach(function(n){field(v,n,f);
+  if(Array.isArray(v)){var x=el('button','Bu kaydı sil');x.onclick=function(){if(v.length<2){toast('Son kayıt silinemez, düzenleyin');return}if(x.textContent!=='Silmek için tekrar basın'){x.textContent='Silmek için tekrar basın';return}v.splice(+n,1);form();render()};f.appendChild(x)}});
+ if(Array.isArray(v)){
+  var add=el('button','Yeni ekle');
+  add.onclick=function(){var c=JSON.parse(JSON.stringify(v[v.length-1]||''));if(c.image)c.image='';v.push(c);form()};
+  f.appendChild(add)}}
+function upload(obj,k,label,box){
+ var l=el('label',label),i=el('input'),prev=el('img'),del=el('button','Resmi kaldır');
+ i.type='file';i.accept='image/*';prev.className='photo';prev.alt='';
+ function show(){prev.hidden=del.hidden=!obj[k];if(obj[k])prev.src=obj[k]}
+ i.onchange=function(){var file=i.files[0];if(!file)return;var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){var r=Math.min(1,1200/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*r;c.height=img.height*r;
+   var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+   obj[k]=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url);show();render();toast('Resim eklendi')};
+  img.onerror=function(){toast('Bu resim açılamadı. JPG veya PNG seçin')};img.src=url};
+ del.onclick=function(){obj[k]='';i.value='';show();render()};
+ l.appendChild(i);box.appendChild(l);box.appendChild(prev);box.appendChild(del);show()}
+function form(){$('form').innerHTML='';Object.keys(DATA).forEach(function(k){field(DATA,k,$('form'))})}
+$('adm').onclick=function(){$('admin').hidden=!$('admin').hidden;if(!$('admin').hidden){form();$('admin').scrollIntoView()}};
+$('apply').onclick=function(){render();toast('Önizleme güncellendi')};
+$('save').onclick=function(){
+ var j=JSON.stringify(DATA,null,1).replace(/</g,'\\u003c');
+ var out=SRC.replace(/\/\*DATA_START\*\/[\s\S]*?\/\*DATA_END\*\//,function(){return '/*DATA_START*/'+j+'/*DATA_END*/'});
+ var a=el('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();render();toast('index.html indirildi')};
+$('copyAll').onclick=$('copy2').onclick=function(){copy([DATA.title,DATA.officialName,DATA.commonName].concat(DATA.places.map(function(p){return [p.name,p.address,p.phone,p.location].filter(function(v){return !empty(v)}).join(' | ')})).join('\n'))};
+$('q').oninput=render;
+$('seg').onclick=function(e){if(e.target.tagName!=='BUTTON')return;dir=e.target.textContent;[].forEach.call(this.children,function(b){b.className=b===e.target?'on':''});render()};
+document.addEventListener('click',function(e){var t=e.target;if(t.hasAttribute('data-go')){reg=t.getAttribute('data-go');dir='Tümü';[].forEach.call($('seg').children,function(b,i){b.className=i?'':'on'});$('q').value='';render();$('otobus').scrollIntoView()}if(t.hasAttribute('data-reg')){reg=t.getAttribute('data-reg');render()}if(t.hasAttribute('data-copy'))copy(t.getAttribute('data-copy'));if(t.hasAttribute('data-none'))toast('Bu konum henüz girilmedi')});
+render();
+</script>
+</body>
+</html>
