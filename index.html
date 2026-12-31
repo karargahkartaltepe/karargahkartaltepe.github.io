@@ -11,6 +11,7 @@ var DATA = /*DATA_START*/{
  "officialName": "[YER TUTUCU: Resmi adı]",
  "commonName": "[YER TUTUCU: Halk arasında bilinen adı]",
  "updated": "31.12.2026",
+ "adminKey": "Kartaltepe-2027",
  "heroImage": "",
  "text": {
   "note": "Yalnızca dış konum ve toplu taşıma bilgilendirmesi",
@@ -236,7 +237,7 @@ function render(){
  $('places').innerHTML=DATA.places.filter(function(p){return (reg==='Tümü'||p.region===reg)&&has([p.address||'',p.phone||'',p.region,p.name,p.alt,p.desc,p.location])}).map(function(p){return '<article class="card">'+pic(p.image,p.name)+'<span class="badge">'+esc(p.region)+'</span><h3>'+esc(p.name)+'</h3>'+(p.alt?'<span class="badge">'+esc(p.alt)+'</span>':'')+'<p>'+esc(p.desc)+'</p>'+(p.address?'<p><strong>Adres:</strong> '+esc(p.address)+'</p>':'')+(p.phone?'<p><strong>Telefon:</strong> '+(empty(p.phone)?esc(p.phone):'<a href="tel:'+esc(p.phone.replace(/[^0-9+]/g,''))+'">'+esc(p.phone)+'</a>')+'</p>':'')+'<p class="mut">'+esc(p.location)+'</p><div class="acts">'+maps(empty(p.location)&&p.address?p.address:p.location)+'<button data-go="'+esc(p.region)+'">Otobüsleri gör</button><button data-copy="'+esc(p.location)+'">Konumu kopyala</button></div></article>'}).join('')||'<p>Eşleşen konum yok. Aramayı silin.</p>';
  $('lines').innerHTML=DATA.lines.filter(function(l){return (reg==='Tümü'||l.region===reg)&&(dir==='Tümü'||l.direction===dir)&&has([l.code,l.route].concat(l.stops))}).map(function(l){return '<article class="card">'+pic(l.image,l.route)+'<span class="badge">'+esc(l.code)+'</span><span class="badge">'+esc(l.direction)+'</span><h3>'+esc(l.route)+'</h3><ol>'+l.stops.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><p class="mut">'+esc(l.walk)+'</p><div class="acts">'+maps(l.map)+'</div></article>'}).join('')||'<p>Eşleşen hat veya durak yok. Aramayı ya da yön filtresini değiştirin.</p>'}
 /* Yönetici paneli */
-var TR={address:'Açık adres',phone:'İş yeri telefonu',credit:'İmza yazısı',region:'Bölge',heroImage:'Üst kapak resmi',image:'Resim',text:'Sayfa yazıları',note:'Üst not',placesTitle:'Konumlar başlığı',linesTitle:'Otobüs başlığı',warning:'Alt uyarı',imageNote:'Görsel notu',title:'Başlık',officialName:'Resmi adı',commonName:'Bilinen adı',updated:'Güncelleme tarihi',places:'Konumlar',lines:'Hatlar',name:'Ad',alt:'Alternatif ad',desc:'Açıklama',location:'Koordinat / adres',art:'Çizim (gate, park, health, bus)',code:'Hat kodu',direction:'Yön (Gidiş / Dönüş)',route:'Güzergah',stops:'Duraklar',walk:'Yürüme notu',map:'Harita konumu'};
+var TR={adminKey:'Panel şifresi',address:'Açık adres',phone:'İş yeri telefonu',credit:'İmza yazısı',region:'Bölge',heroImage:'Üst kapak resmi',image:'Resim',text:'Sayfa yazıları',note:'Üst not',placesTitle:'Konumlar başlığı',linesTitle:'Otobüs başlığı',warning:'Alt uyarı',imageNote:'Görsel notu',title:'Başlık',officialName:'Resmi adı',commonName:'Bilinen adı',updated:'Güncelleme tarihi',places:'Konumlar',lines:'Hatlar',name:'Ad',alt:'Alternatif ad',desc:'Açıklama',location:'Koordinat / adres',art:'Çizim (gate, park, health, bus)',code:'Hat kodu',direction:'Yön (Gidiş / Dönüş)',route:'Güzergah',stops:'Duraklar',walk:'Yürüme notu',map:'Harita konumu'};
 function el(t,txt){var e=document.createElement(t);if(txt)e.textContent=txt;return e}
 function field(obj,k,box){
  var v=obj[k],label=TR[k]||(+k+1)+'. kayıt';
@@ -261,7 +262,7 @@ function upload(obj,k,label,box){
  del.onclick=function(){obj[k]='';i.value='';show();render()};
  l.appendChild(i);box.appendChild(l);box.appendChild(prev);box.appendChild(del);show()}
 function form(){$('form').innerHTML='';Object.keys(DATA).forEach(function(k){field(DATA,k,$('form'))})}
-$('adm').onclick=function(){$('admin').hidden=!$('admin').hidden;if(!$('admin').hidden){form();$('admin').scrollIntoView()}};
+$('adm').onclick=function(){if($('admin').hidden&&prompt('Yönetici şifresi')!==DATA.adminKey){toast('Şifre yanlış');return}$('admin').hidden=!$('admin').hidden;if(!$('admin').hidden){form();$('admin').scrollIntoView()}};
 $('apply').onclick=function(){render();toast('Önizleme güncellendi')};
 $('save').onclick=function(){
  var j=JSON.stringify(DATA,null,1).replace(/</g,'\\u003c');
