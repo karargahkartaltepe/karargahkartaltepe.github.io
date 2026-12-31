@@ -213,6 +213,7 @@ input,textarea{border-radius:14px;box-shadow:inset 0 2px 6px #1d3b2c1c}
 <p>Son güncelleme: <span id="upd"></span>. <span id="inote"></span></p>
 <p><strong id="credit"></strong></p>
 <button id="adm">Yönetici paneli</button>
+<div id="login" hidden><p><input id="pass" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Yönetici şifresi" aria-label="Yönetici şifresi"></p><button class="main" id="enter">Giriş yap</button></div>
 </footer>
 <nav><a class="btn" href="#konum">Konumlar</a><a class="btn" href="#otobus">Otobüs</a><button class="main" id="copy2">Kopyala</button></nav>
 <div id="toast" role="status" hidden></div>
@@ -268,9 +269,12 @@ function upload(obj,k,label,box){
  del.onclick=function(){obj[k]='';keep();i.value='';show();render()};
  l.appendChild(i);box.appendChild(l);box.appendChild(prev);box.appendChild(del);show()}
 function form(){$('form').innerHTML='';Object.keys(DATA).forEach(function(k){field(DATA,k,$('form'))})}
+var PUB=DATA.adminKey;
+$('enter').onclick=function(){var v=$('pass').value.trim();if(v!==PUB&&v!==DATA.adminKey){toast('Şifre yanlış');return}
+ $('pass').value='';$('login').hidden=true;$('admin').hidden=false;form();$('admin').scrollIntoView()};
 $('keep').onclick=function(){keep(true);render()};
 $('drop').onclick=function(){if(this.textContent!=='Silmek için tekrar basın'){this.textContent='Silmek için tekrar basın';return}try{localStorage.removeItem(DKEY)}catch(e){}location.reload()};
-$('adm').onclick=function(){if($('admin').hidden&&prompt('Yönetici şifresi')!==DATA.adminKey){toast('Şifre yanlış');return}$('admin').hidden=!$('admin').hidden;if(!$('admin').hidden){form();$('admin').scrollIntoView()}};
+$('adm').onclick=function(){if($('admin').hidden){$('login').hidden=false;$('pass').focus();return}$('admin').hidden=!$('admin').hidden;if(!$('admin').hidden){form();$('admin').scrollIntoView()}};
 $('apply').onclick=function(){render();toast('Önizleme güncellendi')};
 function build(){
  var j=JSON.stringify(DATA,null,1).replace(/</g,'\\u003c');
@@ -279,7 +283,7 @@ function build(){
 $('save').onclick=function(){
  var a=el('a');a.href=URL.createObjectURL(new Blob([build()],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();render();toast('index.html indirildi')};
 $('push').onclick=function(){
- var btn=this,key=$('token').value.trim();if(!key){toast('Önce GitHub anahtarını yapıştırın');return}
+ var btn=this,key=$('token').value.trim();if(!key){toast('Önce GitHub anahtarını yapıştırın');$('token').focus();return}
  var url='https://api.github.com/repos/karargahkartaltepe/karargahkartaltepe.github.io/contents/index.html';
  var head={Authorization:'Bearer '+key,Accept:'application/vnd.github+json'};
  function check(r){if(!r.ok)throw r.status;return r.json()}
@@ -287,7 +291,7 @@ $('push').onclick=function(){
  var body=new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(f.result.split(',')[1])};f.onerror=no;f.readAsDataURL(new Blob([build()]))});
  Promise.all([body,fetch(url,{headers:head,cache:'no-store'}).then(check)]).then(function(r){
   return fetch(url,{method:'PUT',headers:head,body:JSON.stringify({message:'Panelden güncelleme',content:r[0],sha:r[1].sha})}).then(check)
- }).then(function(){try{localStorage.removeItem(DKEY)}catch(e){}render();toast('Kaydedildi. 2-3 dakika sonra yayında.')},function(e){toast('Kaydedilemedi'+(typeof e==='number'?' (hata '+e+')':'. İnterneti kontrol edin'))}).then(function(){btn.disabled=false})};
+ }).then(function(){keep();render();toast('Kaydedildi. 2-3 dakika sonra yayında.')},function(e){toast('Kaydedilemedi'+(typeof e==='number'?' (hata '+e+')':'. İnterneti kontrol edin'))}).then(function(){btn.disabled=false})};
 $('copyAll').onclick=$('copy2').onclick=function(){copy([DATA.title,DATA.officialName,DATA.commonName].concat(DATA.places.map(function(p){return [p.name,p.address,p.phone,p.location].filter(function(v){return !empty(v)}).join(' | ')})).join('\n'))};
 $('q').oninput=render;
 $('seg').onclick=function(e){if(e.target.tagName!=='BUTTON')return;dir=e.target.textContent;[].forEach.call(this.children,function(b){b.className=b===e.target?'on':''});render()};
